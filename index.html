@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exact Phrases I Teach My Clients to Use Instead</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #E31C25;
+            --red-dark: #B8151C;
+            --black: #0A0A0A;
+            --off-black: #1A1A1A;
+            --off-black-2: #131313;
+            --white: #FFFFFF;
+            --off-white: #F5F5F5;
+            --gray: #888888;
+            --gray-dark: #555555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 24px;
+            position: relative;
+            background: var(--black);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 50% 40%, rgba(227, 28, 37, 0.18) 0%, transparent 55%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.025;
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            background: var(--red);
+            padding: 14px 32px;
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .hero-badge span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 14px;
+            letter-spacing: 5px;
+            color: var(--white);
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(44px, 10vw, 105px);
+            line-height: 0.88;
+            letter-spacing: 3px;
+            margin-bottom: 28px;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.7s ease-out 0.1s backwards;
+        }
+
+        .hero h1 .accent {
+            color: var(--red);
+        }
+
+        .hero-sub {
+            font-size: 20px;
+            color: var(--gray);
+            max-width: 560px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.9s ease-out 0.25s backwards;
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .scroll-cue .text {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: var(--gray-dark);
+        }
+
+        .scroll-cue .line {
+            width: 2px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--red), transparent);
+        }
+
+        /* Content */
+        .content {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .intro {
+            padding: 100px 0 90px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .intro p {
+            font-size: 21px;
+            color: var(--off-white);
+            margin-bottom: 24px;
+        }
+
+        .intro p:first-child::first-letter {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 85px;
+            float: left;
+            line-height: 0.68;
+            margin-right: 16px;
+            margin-top: 16px;
+            color: var(--red);
+        }
+
+        /* Swap Sections */
+        .swap {
+            padding: 100px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            position: relative;
+        }
+
+        .swap-bg {
+            position: absolute;
+            top: 50px;
+            right: -10px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 320px;
+            line-height: 0.7;
+            color: var(--off-black);
+            opacity: 0.5;
+            z-index: 0;
+            user-select: none;
+        }
+
+        .swap-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .swap-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .swap-num {
+            width: 58px;
+            height: 58px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .swap-num span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            color: var(--white);
+        }
+
+        .swap-tag {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: var(--gray);
+        }
+
+        .swap h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 48px;
+            letter-spacing: 1px;
+            line-height: 0.96;
+            margin-bottom: 28px;
+        }
+
+        .swap p {
+            font-size: 18px;
+            color: var(--off-white);
+            margin-bottom: 22px;
+        }
+
+        .swap strong {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .swap em {
+            color: var(--red);
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        /* Wrong/Right Box */
+        .wrong-right-box {
+            background: var(--off-black);
+            margin-top: 36px;
+            overflow: hidden;
+        }
+
+        .wrong-right-header {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            background: var(--off-black-2);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            align-items: center;
+        }
+
+        .wrong-right-header h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 11px;
+            letter-spacing: 3px;
+            padding: 14px 22px;
+        }
+
+        .wrong-right-header h3.wrong {
+            color: var(--gray);
+            text-align: right;
+        }
+
+        .wrong-right-header h3.right {
+            color: var(--red);
+            text-align: left;
+        }
+
+        .wrong-right-header .arrow {
+            font-size: 18px;
+            color: var(--red);
+            padding: 0 12px;
+        }
+
+        .wrong-right-body {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+        }
+
+        .wrong-right-side {
+            padding: 26px 22px;
+        }
+
+        .wrong-right-side.wrong {
+            text-align: right;
+        }
+
+        .wrong-right-side p {
+            font-size: 16px;
+            margin: 0 0 16px 0;
+            line-height: 1.8;
+        }
+
+        .wrong-right-side p:last-child {
+            margin-bottom: 0;
+        }
+
+        .wrong-right-side.wrong p {
+            color: var(--gray);
+        }
+
+        .wrong-right-side.right p {
+            color: var(--off-white);
+        }
+
+        .wrong-right-arrow {
+            font-size: 28px;
+            color: var(--red);
+            padding: 0 16px;
+        }
+
+        /* Why Box */
+        .why-box {
+            background: rgba(227, 28, 37, 0.08);
+            border-left: 4px solid var(--red);
+            padding: 26px 28px;
+            margin-top: 24px;
+        }
+
+        .why-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--red);
+            margin-bottom: 12px;
+        }
+
+        .why-box p {
+            margin: 0;
+            font-size: 16px;
+            color: var(--off-white);
+        }
+
+        /* Bottom Block */
+        .bottom-block {
+            background: var(--red);
+            padding: 85px 50px;
+            margin: 80px -24px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .bottom-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .bottom-block p {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--white);
+            max-width: 640px;
+            margin: 0 auto;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 90px 0;
+            text-align: center;
+        }
+
+        .cta-content h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 38px;
+            letter-spacing: 2px;
+            color: var(--white);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .cta-content p {
+            font-size: 19px;
+            color: var(--off-white);
+            margin: 0;
+        }
+
+        .cta-content strong {
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 45px 24px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            color: var(--gray-dark);
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .swap-bg {
+                font-size: 180px;
+                top: 80px;
+            }
+
+            .wrong-right-header,
+            .wrong-right-body {
+                grid-template-columns: 1fr;
+            }
+            
+            .wrong-right-header .arrow,
+            .wrong-right-arrow {
+                display: none;
+            }
+            
+            .wrong-right-header h3.wrong,
+            .wrong-right-side.wrong {
+                text-align: left;
+                border-bottom: 1px solid rgba(255,255,255,0.06);
+            }
+            
+            .bottom-block {
+                padding: 60px 28px;
+            }
+            
+            .cta-content h2 {
+                font-size: 28px;
+            }
+            
+            .cta-content p {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-badge">
+            <span>EXACT PHRASE SWAPS</span>
+        </div>
+        <h1>EXACT PHRASES<br>I TEACH MY CLIENTS<br>TO <span class="accent">USE INSTEAD</span></h1>
+        <p class="hero-sub">Stop saying what kills attraction. Start using these exact phrases that instantly increase your value in her eyes. Word-for-word scripts that work.</p>
+        <div class="scroll-cue">
+            <span class="text">DISCOVER</span>
+            <div class="line"></div>
+        </div>
+    </section>
+
+    <div class="content">
+
+        <section class="intro">
+            <p>You're saying the wrong things. Not wrong because they're rude or offensive—wrong because they lower your value, signal desperation, and kill attraction. Most men have no idea their words are sabotaging them. They think they're being polite, thoughtful, or nice. But women hear weakness, neediness, and low standards.</p>
+            <p>The difference between a phrase that kills attraction and one that builds it is often just a few words. Small changes in how you phrase things create massive shifts in how she perceives you. These are the three most common attraction-killing phrases men use—and the exact word-for-word replacements I teach my clients to use instead. Stop killing your chances with bad phrasing. Start using language that positions you as high-value.</p>
+        </section>
+
+        <section class="swap">
+            <div class="swap-bg">01</div>
+            <div class="swap-content">
+                <div class="swap-header">
+                    <div class="swap-num"><span>01</span></div>
+                    <span class="swap-tag">PHRASE SWAP ONE</span>
+                </div>
+                <h2>WHEN ASKING HER OUT</h2>
+                <p>Most men ask women out in ways that communicate uncertainty, lack of confidence, and fear of rejection. They give her all the power to decide everything. <strong>Questions like "Would you maybe want to..." or "Are you free..." make you sound like you're hoping she'll say yes—not expecting it.</strong></p>
+                <p>The fix: use declarative statements that assume the date is happening. <em>You're not asking permission—you're inviting her into plans that already exist. This subtle shift positions you as decisive, confident, and high-value.</em></p>
+                <div class="wrong-right-box">
+                    <div class="wrong-right-header">
+                        <h3 class="wrong">STOP SAYING</h3>
+                        <span class="arrow">→</span>
+                        <h3 class="right">START SAYING</h3>
+                    </div>
+                    <div class="wrong-right-body">
+                        <div class="wrong-right-side wrong">
+                            <p>"Would you maybe want to grab coffee sometime if you're free?"</p>
+                            <p>"Are you free this weekend? We could hang out if you want?"</p>
+                            <p>"Let me know if you'd be interested in getting drinks!"</p>
+                        </div>
+                        <span class="wrong-right-arrow">→</span>
+                        <div class="wrong-right-side right">
+                            <p>"Let's grab coffee Thursday. 4pm work?"</p>
+                            <p>"Drinks Friday at 7. I know a spot."</p>
+                            <p>"We're getting dinner Tuesday. What part of town are you in?"</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="why-box">
+                    <h3>WHY THIS WORKS</h3>
+                    <p>Decisive statements communicate confidence and leadership. You're not seeking approval—you're extending an invitation to something that's already happening. This makes her feel like she's joining your plans, not dictating them. That positioning is attractive.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="swap">
+            <div class="swap-bg">02</div>
+            <div class="swap-content">
+                <div class="swap-header">
+                    <div class="swap-num"><span>02</span></div>
+                    <span class="swap-tag">PHRASE SWAP TWO</span>
+                </div>
+                <h2>WHEN SHE TESTS OR CHALLENGES YOU</h2>
+                <p>When she says something to test your frame or challenge you, most men immediately apologize, explain, or backtrack. <strong>Phrases like "I didn't mean..." or "Sorry if that came across wrong" signal you're insecure about your position and seeking her approval.</strong></p>
+                <p>The fix: double down or reframe playfully without apologizing. <em>You stand by what you said—or you acknowledge it with confidence. This shows you're not rattled by her pushback and don't need her validation.</em></p>
+                <div class="wrong-right-box">
+                    <div class="wrong-right-header">
+                        <h3 class="wrong">STOP SAYING</h3>
+                        <span class="arrow">→</span>
+                        <h3 class="right">START SAYING</h3>
+                    </div>
+                    <div class="wrong-right-body">
+                        <div class="wrong-right-side wrong">
+                            <p>"I didn't mean it like that! Sorry if I offended you."</p>
+                            <p>"That probably came out wrong. Let me explain what I meant."</p>
+                            <p>"Oh no, I hope you don't think I was being rude!"</p>
+                        </div>
+                        <span class="wrong-right-arrow">→</span>
+                        <div class="wrong-right-side right">
+                            <p>"I meant exactly what I said."</p>
+                            <p>"You seem offended. I'm not apologizing."</p>
+                            <p>"I stand by it."</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="why-box">
+                    <h3>WHY THIS WORKS</h3>
+                    <p>Refusing to apologize or over-explain shows unshakeable confidence. You're not afraid of her reaction. You own your words. This passes her test and demonstrates you won't fold under social pressure—which is exactly what she's testing for.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="swap">
+            <div class="swap-bg">03</div>
+            <div class="swap-content">
+                <div class="swap-header">
+                    <div class="swap-num"><span>03</span></div>
+                    <span class="swap-tag">PHRASE SWAP THREE</span>
+                </div>
+                <h2>WHEN SHE CANCELS OR FLAKES</h2>
+                <p>When she cancels last minute or flakes on plans, most men are overly understanding and immediately offer to reschedule. <strong>Phrases like "No worries! We can reschedule" or "That's totally fine!" communicate you have no standards and her time is more valuable than yours.</strong></p>
+                <p>The fix: acknowledge without emotion and put the ball in her court—or walk away entirely. <em>You're not angry, but you're also not chasing someone who doesn't respect your time. This forces her to re-earn access if she wants it.</em></p>
+                <div class="wrong-right-box">
+                    <div class="wrong-right-header">
+                        <h3 class="wrong">STOP SAYING</h3>
+                        <span class="arrow">→</span>
+                        <h3 class="right">START SAYING</h3>
+                    </div>
+                    <div class="wrong-right-body">
+                        <div class="wrong-right-side wrong">
+                            <p>"No worries at all! We can totally reschedule for next week!"</p>
+                            <p>"That's completely fine! I understand things come up. Let me know when works!"</p>
+                            <p>"No problem! Just let me know when you're free and we'll figure it out!"</p>
+                        </div>
+                        <span class="wrong-right-arrow">→</span>
+                        <div class="wrong-right-side right">
+                            <p>"Alright." [Then go silent. Don't offer to reschedule.]</p>
+                            <p>"That doesn't work for me. If you want to meet up, reach out when you're serious."</p>
+                            <p>"All good. Take care." [Then don't contact her again unless she reaches out first.]</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="why-box">
+                    <h3>WHY THIS WORKS</h3>
+                    <p>This response communicates self-respect and abundance. You're not desperate for her time. If she wants access to you, she needs to treat you well. Most men accept bad behavior—so enforcing boundaries instantly differentiates you as high-value.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="bottom-block">
+            <p>Three exact phrase swaps that change everything. When asking her out: use decisive statements, not hopeful questions. When she tests you: double down or stand firm, never apologize. When she flakes: acknowledge without chasing, force her to re-earn access. These aren't just different words—they're different mindsets. The first phrases signal low-value, desperate, approval-seeking. The second phrases signal high-value, confident, self-respecting. Small language shifts. Massive perception changes.</p>
+        </div>
+
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2>Want Every Phrase That Makes You High-Value?</h2>
+                <p>Check the link in my Instagram bio for my <strong>Flirt With Her 2.0</strong> course—get the complete system of exact phrases and scripts that build attraction.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>© 2025 ALL RIGHTS RESERVED</p>
+    </footer>
+
+</body>
+</html>
